@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5B3DF5">
+  <title>Login – MentorMind AI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <a class="back" href="index.html" aria-label="Back">←</a>
+  <div class="logo" id="roleIcon">🎓</div>
+  <h2 class="title" id="title">Student login</h2>
+  <p class="intro" id="sub"></p>
+
+  <form id="form" class="form">
+    <label for="uid" id="idLabel">Student ID</label>
+    <input id="uid" autocomplete="username" required>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <button class="btn" type="submit">Login</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+  <p class="foot"><a href="#">Forgot password?</a> &nbsp;•&nbsp; <a href="#">Register</a></p>
+</div>
+<script src="js/login.js"></script>
+</body>
+</html>

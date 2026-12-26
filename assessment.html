@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5B3DF5">
+  <title>Assessment – MentorMind AI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="back" href="index.html" aria-label="Back">←</a>
+    <div><h3>MentorMind</h3><small>Student assessment</small></div>
+  </header>
+  <div class="progress"><div class="bar"><i id="bar"></i></div><span id="count"></span></div>
+
+  <div class="bot">
+    <div class="robot" id="robot">🤖</div>
+    <div class="botmsg" id="botMsg"></div>
+  </div>
+
+  <section class="qcard" id="qcard"></section>
+  <p class="privacy">🔒 Your answers are private and will be shared only with your mentor to guide you better.</p>
+  <div class="nav" id="nav">
+    <button class="btn ghost" id="prev" type="button">← Previous</button>
+    <button class="btn" id="next" type="button">Next →</button>
+  </div>
+</div>
+<script src="js/questions.js"></script>
+<script src="js/assessment.js"></script>
+</body>
+</html>
