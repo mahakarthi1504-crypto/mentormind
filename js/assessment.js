@@ -1,4 +1,8 @@
-// TODO (Stage 5): save answers to Firestore instead of localStorage.
+import { requireUser } from './auth.js';
+import { db } from './firebase.js';
+import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const { user, profile } = await requireUser('student');
 const $ = function (id) { return document.getElementById(id); };
 const answers = JSON.parse(localStorage.getItem('mm_answers') || '{}');
 let i = 0;
@@ -45,8 +49,29 @@ function renderDone() {
   $('count').textContent = 'Done';
   $('botMsg').textContent = 'Thank you! 🎉 Your mentor will guide you based on your answers.';
   $('qcard').className = 'qcard slide done';
-  $('qcard').innerHTML = '<div class="bigicon">🎉</div><h3>Assessment submitted</h3><small>Your report will appear here once analysis is connected.</small>';
+  $('qcard').innerHTML = '<div class="bigicon">🎉</div><h3>Assessment submitted</h3>' +
+    '<small>Your answers are saved.</small><a class="btn lnk" href="student.html">Back to dashboard</a>';
   $('nav').style.display = 'none';
+}
+
+async function submitAssessment() {
+  $('next').disabled = true;
+  $('botMsg').textContent = 'Saving your answers…';
+  try {
+    await addDoc(collection(db, 'assessments'), {
+      studentId: user.uid,
+      studentName: profile.name,
+      mentorId: profile.mentorId,
+      answers: QUESTIONS.map(function (q, n) { return answers[n]; }),
+      createdAt: serverTimestamp()
+    });
+    localStorage.removeItem('mm_answers');
+    mode = 'done';
+    render();
+  } catch (e) {
+    $('botMsg').textContent = 'Could not save. Check your internet and press Submit again.';
+    $('next').disabled = false;
+  }
 }
 
 $('next').onclick = function () {
@@ -56,8 +81,7 @@ $('next').onclick = function () {
   } else if (mode === 'review') {
     const missing = QUESTIONS.findIndex(function (q, n) { return answers[n] === undefined; });
     if (missing !== -1) { i = missing; mode = 'question'; render(true); return; }
-    localStorage.setItem('mm_submitted', new Date().toISOString());
-    mode = 'done'; render();
+    submitAssessment();
   }
 };
 

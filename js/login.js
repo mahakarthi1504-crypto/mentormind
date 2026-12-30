@@ -1,21 +1,54 @@
-// TODO (Stage 5): replace this demo with Firebase Authentication.
+import { registerStudent, registerMentor, login, friendly } from './auth.js';
+
 const role = new URLSearchParams(location.search).get('role') === 'mentor' ? 'mentor' : 'student';
-const isMentor = role === 'mentor';
+let mode = 'login';
+const $ = function (id) { return document.getElementById(id); };
 
-document.getElementById('roleIcon').textContent = isMentor ? '🧑‍🏫' : '🎓';
-document.getElementById('title').textContent = isMentor ? 'Teacher login' : 'Student login';
-document.getElementById('sub').textContent = isMentor
-  ? 'Sign in to view your students and guide them.'
-  : 'Sign in to start your assessment.';
-document.getElementById('idLabel').textContent = isMentor ? 'Teacher ID or email' : 'Student ID';
+const FIELDS = {
+  student: {
+    login: [['school', 'School code'], ['sid', 'Student ID'], ['pw', 'Password', 'password']],
+    reg: [['name', 'Your name'], ['cls', 'Class / year'], ['school', 'School code'], ['sid', 'Student ID'],
+          ['mentor', 'Mentor code (from your teacher)'], ['pw', 'Create a password (min 6 characters)', 'password']]
+  },
+  mentor: {
+    login: [['email', 'Email', 'email'], ['pw', 'Password', 'password']],
+    reg: [['name', 'Your name'], ['email', 'Email', 'email'],
+          ['pw', 'Create a password (min 6 characters)', 'password'], ['invite', 'Teacher invite code']]
+  }
+};
 
-document.getElementById('form').addEventListener('submit', function (e) {
+function draw() {
+  $('roleIcon').textContent = role === 'mentor' ? '🧑‍🏫' : '🎓';
+  $('title').textContent = role === 'mentor' ? 'Teacher (Mentor)' : 'Student (Mentee)';
+  $('tabLogin').classList.toggle('on', mode === 'login');
+  $('tabReg').classList.toggle('on', mode === 'reg');
+  $('submit').textContent = mode === 'login' ? 'Login' : 'Create account';
+  $('msg').textContent = '';
+  $('fields').innerHTML = FIELDS[role][mode].map(function (f) {
+    const type = f[2] || 'text';
+    const ac = type === 'password' ? (mode === 'login' ? 'current-password' : 'new-password') : 'off';
+    return '<label for="' + f[0] + '">' + f[1] + '</label><input id="' + f[0] + '" type="' + type +
+           '" autocomplete="' + ac + '" required>';
+  }).join('');
+}
+
+$('tabLogin').onclick = function () { mode = 'login'; draw(); };
+$('tabReg').onclick = function () { mode = 'reg'; draw(); };
+
+$('form').addEventListener('submit', async function (e) {
   e.preventDefault();
-  const msg = document.getElementById('msg');
-  msg.textContent = 'Demo mode: real login will be connected with Firebase.';
-  if (!isMentor) {
-    setTimeout(function () { location.href = 'assessment.html'; }, 1200);
-  } else {
-    msg.textContent += ' The mentor dashboard comes in the next stage.';
+  const v = {};
+  FIELDS[role][mode].forEach(function (f) { v[f[0]] = $(f[0]).value; });
+  $('submit').disabled = true;
+  $('msg').textContent = 'Please wait…';
+  try {
+    if (mode === 'reg') { await (role === 'student' ? registerStudent(v) : registerMentor(v)); }
+    else { await login(role, v); }
+    location.href = role === 'mentor' ? 'mentor.html' : 'student.html';
+  } catch (err) {
+    $('msg').textContent = friendly(err);
+    $('submit').disabled = false;
   }
 });
+
+draw();

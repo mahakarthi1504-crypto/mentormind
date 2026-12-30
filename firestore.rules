@@ -1,0 +1,79 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function myData() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+
+    // Secret mentor invite code lives here. Nobody can read or write it from the app.
+    match /config/{doc} { allow read, write: if false; }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || resource.data.mentorId == request.auth.uid);
+      allow create: if signedIn() && request.auth.uid == uid && (
+        ( request.resource.data.role == 'student'
+          && !('inviteCode' in request.resource.data)
+          && get(/databases/$(database)/documents/mentorCodes/$(request.resource.data.mentorCode)).data.mentorId == request.resource.data.mentorId )
+        ||
+        ( request.resource.data.role == 'mentor'
+          && request.resource.data.inviteCode == get(/databases/$(database)/documents/config/mentorInvite).data.code )
+      );
+      // Role and mentor can never be changed from the app.
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'class', 'avatar']);
+    }
+
+    match /mentorCodes/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.mentorId == request.auth.uid && myData().role == 'mentor';
+    }
+
+    match /assessments/{id} {
+      allow read: if signedIn() && (resource.data.studentId == request.auth.uid || resource.data.mentorId == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.studentId == request.auth.uid
+        && myData().role == 'student' && request.resource.data.mentorId == myData().mentorId;
+    }
+
+    // Mentor observations: only the mentor who wrote them can read or add them.
+    match /mentorNotes/{id} {
+      allow read: if signedIn() && resource.data.mentorId == request.auth.uid;
+      allow create: if signedIn() && request.resource.data.mentorId == request.auth.uid
+        && myData().role == 'mentor'
+        && get(/databases/$(database)/documents/users/$(request.resource.data.studentId)).data.mentorId == request.auth.uid;
+    }
+
+    // Next check-in date: the mentor sets it, the student can see it.
+    match /checkins/{studentId} {
+      allow read: if signedIn() && (request.auth.uid == studentId
+        || (resource != null && resource.data.mentorId == request.auth.uid));
+      allow create: if signedIn() && request.resource.data.mentorId == request.auth.uid
+        && request.resource.data.studentId == studentId && myData().role == 'mentor'
+        && get(/databases/$(database)/documents/users/$(studentId)).data.mentorId == request.auth.uid;
+      allow update: if signedIn() && resource.data.mentorId == request.auth.uid
+        && request.resource.data.mentorId == request.auth.uid && request.resource.data.studentId == studentId;
+    }
+
+    // Next check-in date: set by the mentor, readable by that student and mentor.
+    match /checkins/{sid} {
+      allow read: if signedIn() && (sid == request.auth.uid || resource.data.mentorId == request.auth.uid);
+      allow create, update: if signedIn() && request.resource.data.mentorId == request.auth.uid
+        && myData().role == 'mentor'
+        && get(/databases/$(database)/documents/users/$(sid)).data.mentorId == request.auth.uid;
+    }
+
+    // Private chat: only the student and their own mentor.
+    match /messages/{id} {
+      allow read: if signedIn() && (resource.data.studentId == request.auth.uid || resource.data.mentorId == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.senderId == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000
+        && (
+          ( request.resource.data.studentId == request.auth.uid && myData().role == 'student'
+            && request.resource.data.mentorId == myData().mentorId )
+          ||
+          ( request.resource.data.mentorId == request.auth.uid && myData().role == 'mentor'
+            && get(/databases/$(database)/documents/users/$(request.resource.data.studentId)).data.mentorId == request.auth.uid )
+        );
+    }
+  }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5B3DF5">
+  <title>My dashboard – MentorMind AI</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <div class="avwrap center"><div class="avatar big" id="myAvatar" title="Choose avatar">🙂</div><div class="avpanel" id="avPanel" hidden></div></div>
+  <h2 class="title" id="hello">Hello!</h2>
+  <p class="intro">Student dashboard</p>
+  <div class="bot"><div class="robot">🤖</div><div class="botmsg">Ready? The assessment has 15 short questions. There are no right or wrong answers.</div></div>
+
+  <section class="qcard"><h3>My profile</h3>
+    <div class="rrow"><small>Student ID</small><b id="pId">–</b></div>
+    <div class="rrow"><small>Class / year</small><b id="pClass">–</b></div>
+    <div class="rrow"><small>School code</small><b id="pSchool">–</b></div>
+    <div class="rrow"><small>My mentor</small><b id="pMentor">–</b></div>
+    <div class="rrow"><small>Next check-in</small><b id="pCheck">Not set yet</b></div>
+  </section>
+
+  <section class="qcard"><h3>Assessment</h3>
+    <div class="rrow"><small>Status</small><b id="status">Loading…</b></div>
+    <a class="btn lnk" id="startBtn" href="assessment.html">Start assessment</a>
+  </section>
+
+  <section class="qcard" id="report" hidden><h3>My report</h3><div id="reportBody"></div></section>
+
+  <a class="btn lnk" style="margin-bottom:12px" href="chat.html">💬 Chat with my mentor</a>
+  <div class="nav"><button class="btn ghost" id="logout" type="button">Logout</button></div>
+</div>
+<script type="module" src="js/student.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

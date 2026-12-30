@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5B3DF5">
+  <title>Mentor dashboard – MentorMind AI</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="sbrand">🎓 MentorMind <b>AI</b></div>
+    <nav>
+      <a class="on" href="mentor.html">🏠 Dashboard</a>
+      <a href="#" id="navMentees">👥 My mentees</a>
+      <a href="chat.html">💬 Communication</a>
+      <a href="#" id="navReport">📄 Reports (print)</a>
+    </nav>
+    <button class="btn ghost sm" id="logout" type="button">Logout</button>
+  </aside>
+
+  <div class="app wide main">
+    <header class="mhead">
+      <div class="hl">
+        <button class="menubtn btn ghost sm" id="menuBtn" type="button" aria-label="Menu">☰</button>
+        <div><h2 id="hello">Welcome!</h2><small class="muted">Mentor dashboard</small></div>
+      </div>
+      <div class="mright">
+        <span class="chip">Mentor code: <b id="code">–</b></span>
+        <div class="avwrap"><div class="avatar" id="myAvatar" title="Choose avatar">🧑‍🏫</div><div class="avpanel" id="avPanel" hidden></div></div>
+      </div>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><i>👥</i><b id="stMentees">0</b><small>My mentees</small></div>
+      <div class="stat"><i>📝</i><b id="stDone">0</b><small>Assessments this month</small></div>
+      <div class="stat"><i>🤝</i><b id="stSupport">0</b><small>Need extra support</small></div>
+      <div class="stat"><i>📅</i><b id="stNext">–</b><small>Next check-in</small></div>
+    </div>
+
+    <section class="qcard" id="menteeSec">
+      <div class="selrow"><h3>Selected mentee</h3><select id="pick" aria-label="Select mentee"></select></div>
+      <div id="detail"><small class="muted">Loading…</small></div>
+    </section>
+  </div>
+</div>
+<script type="module" src="js/mentor.js"></script>
+<script src="js/pwa.js"></script>
+</body>
+</html>

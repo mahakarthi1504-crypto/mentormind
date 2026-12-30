@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#5B3DF5">
   <title>Assessment – MentorMind AI</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div class="app">
   <header class="top">
-    <a class="back" href="index.html" aria-label="Back">←</a>
+    <a class="back" href="student.html" aria-label="Back">←</a>
     <div><h3>MentorMind</h3><small>Student assessment</small></div>
   </header>
   <div class="progress"><div class="bar"><i id="bar"></i></div><span id="count"></span></div>
@@ -28,6 +31,7 @@
   </div>
 </div>
 <script src="js/questions.js"></script>
-<script src="js/assessment.js"></script>
+<script type="module" src="js/assessment.js"></script>
+<script src="js/pwa.js"></script>
 </body>
 </html>

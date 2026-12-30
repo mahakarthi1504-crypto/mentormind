@@ -1,4 +1,4 @@
-const QUESTIONS = [
+window.QUESTIONS = [
   { icon: '🤔', q: "When you don't understand a lesson or topic, what do you usually do?", opts: [['🙋', 'I ask my teacher immediately'], ['👫', 'I ask my friends'], ['💻', 'I search on YouTube / Internet'], ['📖', 'I leave it and study later']] },
   { icon: '🧠', q: 'Which method helps you remember a topic better?', opts: [['👀', 'Watching videos or diagrams'], ['🎧', 'Listening to an explanation'], ['✍️', 'Writing notes'], ['🛠️', 'Practising by doing']] },
   { icon: '💡', q: 'When you have an idea to share, what are you most comfortable with?', opts: [['🗣️', 'Speaking in front of others'], ['📝', 'Writing it down'], ['🎨', 'Drawing or showing a diagram'], ['💬', 'Telling one person privately']] },
@@ -16,7 +16,7 @@ const QUESTIONS = [
   { icon: '🌱', q: 'Which area would you most like to improve?', opts: [['🗣️', 'Communication'], ['💪', 'Confidence'], ['📚', 'Study skills'], ['🎯', 'Goal setting']] }
 ];
 
-const BOT = [
+window.BOT = [
   "Hi! I'm your MentorMind buddy 👋 I'll ask a few simple questions to understand you better.",
   'Great start! There are no right or wrong answers.',
   'Nice! Just pick what feels most like you.',
